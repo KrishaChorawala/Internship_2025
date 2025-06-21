@@ -1,0 +1,193 @@
+.destination-page {
+  font-family: 'Inter', Arial, sans-serif;
+  background: #f8fafcc9;
+  min-height: 100vh;
+  color: #222;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  margin-bottom: 5px;
+  margin-top: 600px;
+  text-align: center;
+}
+
+/* HERO FULL WIDTH */
+.destination-hero {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  height: 420px;
+  overflow: hidden;
+  border-radius: 0 0 38px 38px;
+  box-shadow: 0 8px 38px rgba(0,0,0,0.09);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.destination-hero-img {
+  width: 100vw;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75);
+  display: block;
+}
+.destination-hero-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(0deg,rgba(34,34,34,0.42) 64%,rgba(34,34,34,0.16));
+  pointer-events: none;
+}
+.destination-hero-overlay h1 {
+  font-size: 3rem;
+  margin-bottom: 18px;
+  letter-spacing: 1.4px;
+  font-weight: 800;
+  text-shadow: 0 2px 16px rgba(0,0,0,0.20);
+}
+.destination-hero-overlay p {
+  font-size: 1.28rem;
+  letter-spacing: 0.7px;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.12);
+}
+
+/* CARD GRID SECTION */
+.destination-cards-section {
+  width: 100%;
+  margin: 0 auto 60px auto;
+  padding: 0;
+}
+.destination-cards-section h2 {
+  font-size: 2.1rem;
+  font-weight: 700;
+  margin: 54px 0 38px 0;
+  text-align: center;
+  color: #2dd4bf;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 12px rgba(45,212,191,0.07);
+}
+.destination-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px,1fr));
+  gap: 36px 44px;
+  justify-content: center;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 3vw 0 3vw;
+}
+.destination-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(45,212,191,0.10), 0 0px 0px rgba(0,0,0,0.00);
+  transition: transform 0.25s cubic-bezier(.25,.8,.25,1), box-shadow 0.23s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+  position: relative;
+}
+.destination-card:hover {
+  transform: scale(1.055) translateY(-10px);
+  box-shadow: 0 12px 40px 0 rgba(45,212,191,0.16), 0 0px 0px rgba(0,0,0,0.00);
+  z-index: 2;
+}
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  overflow: hidden;
+}
+.destination-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.31s cubic-bezier(.25,.8,.25,1);
+}
+.destination-card:hover img {
+  transform: scale(1.13);
+}
+.tag {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background: #2dd4bf;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 14px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+}
+.destination-info {
+  padding: 30px 26px 28px 26px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.destination-info h3 {
+  margin: 0 0 14px 0;
+  font-size: 1.36rem;
+  font-weight: 700;
+  color: #2b3a4a;
+  letter-spacing: 0.6px;
+}
+.destination-info p {
+  color: #5d6b77;
+  font-size: 1.08rem;
+  margin: 0;
+  flex: 1;
+  line-height: 1.7;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .destination-hero {
+    height: 270px;
+    border-radius: 0 0 16px 16px;
+  }
+  .destination-hero-overlay h1 {
+    font-size: 1.5rem;
+  }
+  .destination-cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+    max-width: 95vw;
+    padding: 0 2vw;
+  }
+}
+@media (max-width: 700px) {
+  .destination-hero {
+    height: 150px;
+    border-radius: 0 0 9px 9px;
+  }
+  .destination-cards-section h2 {
+    font-size: 1.1rem;
+    margin: 28px 0 12px 0;
+  }
+  .destination-cards {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 99vw;
+    padding: 0 1vw;
+  }
+  .destination-card {
+    min-height: 180px;
+  }
+  .image-wrapper {
+    height: 110px;
+  }
+  .destination-info {
+    padding: 13px 8px 12px 8px;
+  }
+}

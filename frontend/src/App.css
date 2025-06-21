@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@300;500;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+.background-video {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+body {
+  font-family: 'Rubik', sans-serif;
+  height: 100vh;
+  background: linear-gradient(135deg, #bde5ff, #d2f7f2);
+  display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+.home {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+/* Apne overlay content ko readable banane ke liye thoda background ya shadow use karein, jaise: */
+.hero-text, .navbar, .popular-header, .popular-list {
+  position: relative;
+  z-index: 2;
+}
+
+/* Agar text dikhai nahi de raha, to aap .hero-text ya .home par ek overlay bhi daal sakte hain: */
+.home::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255,255,255,0.2); /* ya rgba(0,0,0,0.3) */
+  z-index: 0;
+  pointer-events: none;
+}
+.glass-form {
+  background: rgba(255, 255, 255, 0.4);
+  padding: 40px;
+  width: 380px;
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  transition: 0.3s ease;
+}
+
+.glass-form h2 {
+  color: #2b4d5f;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.glass-form input,select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 10px;
+  border-radius: 100px;
+  border: 1px solid #c9e4ec;
+  background-color: rgba(255, 255, 255, 0.6);
+  font-size: 15px;
+  color: #2a3e4c;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.glass-form input::placeholder {
+  color: #7a9ca8;
+}
+
+.glass-form input:focus {
+  border-color: #50c4ae;
+}
+
+.glass-form button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 100px;
+  background: linear-gradient(to right, #65d6ce, #37b5a3);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.glass-form button:hover {
+  background: linear-gradient(to right, #57c7c1, #2ea193);
+}

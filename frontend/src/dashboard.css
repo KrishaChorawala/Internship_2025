@@ -1,0 +1,222 @@
+body, .dashboard-layout {
+  margin: 0;
+  padding: 50px;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f6f8fb;
+  overflow-x: hidden;
+}
+
+.dashboard-layout {
+  display: flex;
+  width: 1000vh;
+  height: 100vh;
+  max-width: 1400px;
+  margin: 1000px;
+  margin-top: 1000px;
+  padding: 40px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: #fff;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sidebar-logo {
+  font-size: 1.6em;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+.logo-main {
+  color: #333;
+}
+.logo-accent {
+  color: #30cfcf;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+.sidebar-nav li {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: background 0.2s, color 0.2s;
+  text-align: center;
+}
+.sidebar-nav li:hover,
+.nav-active {
+  background-color: #e4f7f6;
+  color: #30cfcf;
+}
+
+.sidebar-logout {
+  margin-top: auto;
+  padding: 10px 20px;
+  background: #fff;
+  color: #30cfcf;
+  border: 1px solid #30cfcf;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.sidebar-logout:hover {
+  background: #30cfcf;
+  color: #fff;
+}
+
+/* Main Content */
+.dashboard-main {
+  flex: 2;
+  padding: 30px 20px;
+  overflow-y: auto;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 1.6em;
+}
+.dashboard-search {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+  width: 250px;
+}
+.dashboard-search:focus {
+  border-color: #30cfcf;
+}
+
+/* Tabs */
+.tab-controls {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+.tab-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background: #f0f0f0;
+  cursor: pointer;
+}
+.tab-button.active {
+  background: #30cfcf;
+  color: #fff;
+}
+
+/* Hotel Cards */
+.hotel-cards {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+.hotel-card {
+  background: #fff;
+  padding: 14px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.hotel-card-img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.hotel-card-info h4 {
+  margin: 8px 0 4px;
+}
+.hotel-card-info p {
+  font-size: 0.9em;
+  color: #888;
+}
+
+/* Right Sidebar */
+.dashboard-right {
+  flex: 1;
+  max-width: 350px;
+  background: #f9fbfc;
+  padding: 20px;
+  border-left: 1px solid #e0e0e0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  gap: 20px;
+}
+
+/* Selected Hotel */
+.selected-hotel {
+   max-height: 350px;
+   max-width: 500px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  padding: 15px;
+}
+.main-hotel {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.thumb-img {
+  width: 60px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-right: 5px;
+}
+.thumbs {
+  margin-top: 10px;
+  display: flex;
+}
+.location-box {
+  margin-top: 10px;
+}
+.location-graph {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Calendar */
+.calendar {
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.calendar-header {
+  font-weight: bold;
+  text-align: center;
+  color: #30cfcf;
+  margin-bottom: 15px;
+}
+.calendar table {
+  width: 100%;
+  text-align: center;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+.calendar th, .calendar td {
+  padding: 5px;
+}
+.calendar-current {
+  background: #30cfcf;
+  color: #fff;
+  border-radius: 50%;
+}
