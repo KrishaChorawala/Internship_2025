@@ -2,7 +2,7 @@ from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
 
 # Replace with your actual credentials
-DATABASE_URL = "postgresql://postgres:1234@localhost:5432/internship"
+DATABASE_URL = "postgresql://postgres:1234@localhost:5432/register"
 
 engine = create_engine(DATABASE_URL)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)

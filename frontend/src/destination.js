@@ -74,19 +74,7 @@ function Destination() {
     const [search, setSearch] = useState('');
   return (
     <div className="destination-page">
-      <div className="destination-hero">
-        <div className="destination-hero-overlay">
-          <h1>Explore Unique Destinations</h1>
-          <p>Find your next adventure in the world’s most beautiful places.</p>
-        </div>
-      </div>
-      <input
-            className="dashboard-search"
-            type="text"
-            placeholder="Search..."
-            value={search}
-            onChange={e => setSearch(e.target.value)}
-          />
+      
       <section className="destination-cards-section">
         <h2>Top Picks For You</h2>
         <div className="destination-cards">

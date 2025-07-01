@@ -1,0 +1,108 @@
+/* Reset and base layout */
+html, body {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  scroll-behavior: smooth;
+
+  overflow-x: hidden;
+}/* Background video setup */
+.background-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  min-width: 100vw;
+  min-height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* Main itinerary container */
+.itinerary-container {
+  position: relative;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 100px 20px 60px;
+  font-family: "Calisto Mt";
+  color: #222;
+}
+
+/* Title at the top */
+.itinerary-day-title {
+  font-size: 2.4rem;
+  text-align: center;
+  margin-bottom: 40px;
+  color: #dddde5;
+  font-weight: bold;
+ font-family: "Calisto Mt";}
+
+/* List of all day cards */
+.itinerary-day-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  align-items: center; /* Center all cards */
+  max-width: 700px;
+}
+
+/* Each card styling */
+.itinerary-card {
+  width: 100%;
+  max-width: 1000px; /* ✅ Force same width */
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  transition: transform 0.3s ease;
+}
+
+.itinerary-card:hover {
+  transform: scale(1.01);
+}
+
+/* Time (Day 1, Day 2...) */
+.itinerary-time {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: #444;
+}
+
+/* Row with icon and content */
+.itinerary-main-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+/* Icon on the left */
+.itinerary-icon {
+  font-size: 24px;
+  color: #1e90ff;
+  margin-top: 4px;
+}
+
+/* Title of that day's activity */
+.itinerary-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #002d5f;
+  margin-bottom: 4px;
+}
+
+/* Description text */
+.itinerary-desc {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+/* Extra info: Activity, Hotel, Transport, Weather */
+.itinerary-extra {
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  color: #131111;
+  word-wrap: break-word;
+}

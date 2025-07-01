@@ -11,7 +11,7 @@ export default function Sidebar() {
   return (
     <div className="sidebar">
       <div className="sidebar-logo">
-        <span className="logo-main">Black</span><span className="logo-accent">Magnet</span>
+        <span className="logo-main">Trip</span><span className="logo-accent">sero</span>
       </div>
       <div className="sidebar-nav">
         <ul>

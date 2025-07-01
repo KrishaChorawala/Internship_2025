@@ -1,0 +1,102 @@
+/* Container */
+.feedback-form-container {
+  max-width: 500px;
+  margin: 80px auto;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  color: white;
+  position: relative;
+  z-index: 2;
+}
+
+/* Heading */
+.feedback-heading {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 24px;
+  color: #ffffff;
+}
+
+/* Inputs, Select, Textarea */
+.feedback-form input,
+.feedback-form select,
+.feedback-form textarea {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  outline: none;
+  transition: background-color 0.3s ease, border 0.3s ease;
+}
+
+/* Fix white autofill in Chrome */
+.feedback-form input:-webkit-autofill,
+.feedback-form textarea:-webkit-autofill,
+.feedback-form select:-webkit-autofill {
+  box-shadow: 0 0 0px 1000px rgba(255, 255, 255, 0.15) inset !important;
+  -webkit-text-fill-color: white !important;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Focus effect */
+.feedback-form input:focus,
+.feedback-form textarea:focus,
+.feedback-form select:focus {
+  background-color: rgba(255, 255, 255, 0.25);
+  border: 1px solid #00aaff;
+}
+
+/* Placeholder */
+.feedback-form input::placeholder,
+.feedback-form textarea::placeholder {
+  color: #ccc;
+}
+
+/* Select arrow styling */
+.feedback-form select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-caret-down-fill' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658c-.566-.69-.106-1.658.753-1.658h9.592c.86 0 1.32.968.753 1.658L8.753 11.14a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+  color: white;
+}
+
+/* Select options */
+.feedback-form option {
+  background-color: #222;
+  color: white;
+}
+
+/* Submit Button */
+.feedback-form button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: #00aaff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.feedback-form button:hover {
+  background-color: #0077cc;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .feedback-form-container {
+    padding: 1rem;
+    margin: 40px 1rem;
+  }
+}

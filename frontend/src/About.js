@@ -19,7 +19,7 @@ export default function About() {
       </video>
       {/* Navbar */}
       <nav className="about-navbar">
-        <div className="about-brand">Magnolia</div>
+        <div className="about-brand">Tripsero </div>
         <div className="about-nav-buttons">
           <button onClick={() => navigate("/")}>Home</button>
           <button onClick={() => navigate("/services")}>Services</button>

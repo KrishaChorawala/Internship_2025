@@ -1,43 +1,98 @@
-import React, { useState } from 'react';
-import {Navigate,useNavigate } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 function Login() {
-
-  const[data, setData]=useState()
   const [loginData, setLoginData] = useState({
-    email: '',
+    username_or_email: '',
     password: ''
   });
-    const Navigate=useNavigate();
-  
 
-  function handleLoginSubmit()
-   {
-    console.log('Login Data:', loginData);
-    const userData=JSON.parse(localStorage.getItem('userData'));
-    if(loginData?.email===userData?.email && loginData?.password===userData?.password)
-    {
-             localStorage.setItem("loginData",JSON.stringify(loginData));
-        alert("Login successful");
-            Navigate("/dashboard");
+  const navigate = useNavigate();
 
+  const handleChange = (e) => {
+    setLoginData((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await fetch('http://localhost:8000/login', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Cache-Control': 'no-cache',
+  },
+  body: JSON.stringify(loginData),
+});
+
+
+      if (response.ok) {
+        const data = await response.json();
+     
+
+
+        toast.success(`Welcome, ${data.name}`);
+localStorage.setItem('loginData', JSON.stringify(data));
+setTimeout(() => {
+  navigate("/dashboard");
+}, 4000); // 1.2 seconds delay
+      } else {
+        const error = await response.json();
+        toast.error(`Error: ${error.detail || 'Login failed'}`);
+      }
+    } catch (err) {
+      toast.error(`Login failed: ${err.message}`);
     }
-    else
-    {
-      alert("Incorrect password or username");
-    }
-  }
+  };
+
   return (
     <div className="glass-form">
-      <form>
-        <center><h2>Login Form</h2></center>
-        <input type="text" name="email" placeholder="Email or Username" value={loginData?.email} onChange={(e) => setLoginData({ ...loginData, email: e.target.value })}
-        /><br/>
-        <input type="password" name="password" placeholder="Password" value={loginData?.password} onChange={(e) => setLoginData({ ...loginData, password: e.target.value })}
-        /><br/>
-        <button type="button" onClick={handleLoginSubmit}>Login</button>
+      <form onSubmit={handleSubmit} noValidate>
+        <h2 className="login-title">Login Form</h2>
+        <input
+          id="username_or_email"
+          name="username_or_email"
+          placeholder=" Email or username"
+          value={loginData.username_or_email}
+          onChange={handleChange}
+          required
+          className="login-input"
+          type="text"
+        />
+
+        <input
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Password"
+          value={loginData.password}
+          onChange={handleChange}
+          required
+          className="login-input"
+        />
+
+        <button type="submit" className="login-button">
+          Login
+        </button>
+
+        <p className="login-footer-text">
+          Don't have an account?{' '}
+          <span
+            style={{ color: "blue", cursor: "pointer" }}
+            onClick={() => navigate("/register")}
+          >
+            Register
+          </span>
+        </p>
       </form>
+     
     </div>
   );
 }
+
 export default Login;

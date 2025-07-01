@@ -19,7 +19,7 @@ function Services() {
       </video>
       {/* Navbar */}
       <nav className="navbar">
-        <div className="logo animated-fadeInDown">Magnolia</div>
+        <div className="logo animated-fadeInDown">Tripsero </div>
         <div className="nav-buttons">
           <nav>
               <a onClick={() => navigate("/login")} className="animated-fadeInDown" style={{ animationDelay: "0.3s" }}>Login</a>

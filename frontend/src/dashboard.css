@@ -1,19 +1,18 @@
+/* Reset and Layout */
 body, .dashboard-layout {
   margin: 0;
-  padding: 50px;
+  padding: 0;
   font-family: 'Segoe UI', sans-serif;
   background-color: #f6f8fb;
   overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .dashboard-layout {
   display: flex;
-  width: 1000vh;
+  width: 100vw;
   height: 100vh;
-  max-width: 1400px;
-  margin: 1000px;
-  margin-top: 1000px;
-  padding: 40px;
+  overflow: hidden;
 }
 
 /* Sidebar */
@@ -25,12 +24,18 @@ body, .dashboard-layout {
   display: flex;
   flex-direction: column;
   align-items: center;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
 }
 
 .sidebar-logo {
-  font-size: 1.6em;
+  font-size: 1.9em;
   font-weight: bold;
   margin-bottom: 30px;
+  font-family:'Gill Sans', 'Gill Sans MT',Anton, 'Trebuchet MS', sans-serif;
 }
 .logo-main {
   color: #333;
@@ -74,9 +79,11 @@ body, .dashboard-layout {
 
 /* Main Content */
 .dashboard-main {
+  margin-left: 250px;
   flex: 2;
   padding: 30px 20px;
   overflow-y: auto;
+  height: 100vh;
 }
 
 .dashboard-header {
@@ -147,21 +154,20 @@ body, .dashboard-layout {
 
 /* Right Sidebar */
 .dashboard-right {
-  flex: 1;
   max-width: 350px;
+  width: 100%;
   background: #f9fbfc;
   padding: 20px;
   border-left: 1px solid #e0e0e0;
   display: flex;
   flex-direction: column;
   overflow-y: auto;
-  gap: 20px;
+  height: 100vh;
 }
 
 /* Selected Hotel */
 .selected-hotel {
-   max-height: 350px;
-   max-width: 500px;
+  max-height: 650px;
   background: #fff;
   border-radius: 16px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.05);
@@ -177,7 +183,7 @@ body, .dashboard-layout {
   width: 60px;
   height: 40px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-right: 5px;
 }
 .thumbs {
@@ -185,7 +191,7 @@ body, .dashboard-layout {
   display: flex;
 }
 .location-box {
-  margin-top: 10px;
+  margin-bottom: 20px;
 }
 .location-graph {
   width: 100%;
@@ -219,4 +225,15 @@ body, .dashboard-layout {
   background: #30cfcf;
   color: #fff;
   border-radius: 50%;
+}
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.dashboard-content {
+  flex: 1;
+ 
+  height: 100vh;
 }
