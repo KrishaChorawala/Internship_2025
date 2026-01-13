@@ -4,7 +4,7 @@ import google.generativeai as genai
 
 chatbot_router = APIRouter()
 
-genai.configure(api_key="AIzaSyBITcAxHTgiLhVDVbJt3QjfmMxq3k-kvGk")
+genai.configure(api_key="your api key")
 
 class ChatRequest(BaseModel):
     query: str
