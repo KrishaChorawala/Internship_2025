@@ -6,7 +6,7 @@ import re
 
 localtips_router = APIRouter()
 
-genai.configure(api_key="AIzaSyBITcAxHTgiLhVDVbJt3QjfmMxq3k-kvGk")
+genai.configure(api_key="Your api key")
 
 class LocalTipsRequest(BaseModel):
     destination: str
