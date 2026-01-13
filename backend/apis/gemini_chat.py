@@ -4,7 +4,7 @@ import google.generativeai as genai
 
 gemini_router = APIRouter()
 
-genai.configure(api_key="AIzaSyBITcAxHTgiLhVDVbJt3QjfmMxq3k-kvGk")
+genai.configure(api_key="Your api key")
 
 class Chatrequest(BaseModel):
     query: str
