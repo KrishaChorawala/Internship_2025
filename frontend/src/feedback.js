@@ -38,7 +38,7 @@ function Feedback() {
         toast.success(result.message || "Thank you for your feedback!");
 
         setTimeout(() => {
-          navigate("/"); // Redirect to Home page
+          navigate("/"); 
         }, 3000);
       } else {
         const error = await response.json();

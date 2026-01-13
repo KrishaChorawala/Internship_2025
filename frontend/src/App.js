@@ -13,8 +13,20 @@ import Destinations from './destination.js';
 import Flight from './flight.js';
 import Feedback from './feedback.js';
 import Itinerary from './itinerary.js';
-import Result from './Result.js';
+import Result1 from './result1.js';
 import Chatbot from './chatbot.js';
+import Contact from './contact.js';
+import Blog from './Blog.js';
+import PrivacyPolicy from './PrivacyPolicy.js';
+import CookiePolicy from './CookiePolicy.js';
+import Terms from './terms.js';
+import Faq from './faq.js';
+import Home1 from './home1.js'
+import Wishlist from './wishlist.js'
+import ItineraryPage from './itinerarypage.js'
+import LocalTips from './localtips.js';
+
+
 function App() {
   return (
     <div className="App">
@@ -30,47 +42,48 @@ function App() {
         pauseOnHover
       />
 
-      <video
-        className="background-video"
-        autoPlay
-        loop
-        muted
-        playsInline
-      >
-        <source src="/video/video.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+     <div
+  className="background-image"
+  style={{ backgroundImage: "url('/images/bg.jpg')" }}
+></div>
+
+
 
       <BrowserRouter>
+   
         <Routes>
-          {/* Public routes */}
-          <Route path="/" element={<Home />} />
+
+          <Route path="/" element={<Home1 />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
 
           {/* Protected routes under dashboard layout */}
           <Route element={<DashboardLayout />}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route path="/About" element={<About />} />
-            <Route path="/Services" element={<Services />} />
-            <Route path="/destination" element={<Destinations />} />
-            <Route path="/flight" element={<Flight />} />
-            <Route path="/feedback" element={<Feedback />} />
-            <Route path="/Result" element={<Result />} />
-            <Route path="/chatbot" element={<Chatbot />} />
+  <Route path="/dashboard" element={<Dashboard />} />
+  <Route path="/About" element={<About />} />
+  <Route path="/Services" element={<Services />} />
+  <Route path="/destination" element={<Destinations />} />
+  <Route path="/flight" element={<Flight />} />
+  <Route path="/feedback" element={<Feedback />} />
+  <Route path="/result" element={<Result1 />} />
+  <Route path="/chatbot" element={<Chatbot />} />
+   <Route path="/contact" element={<Contact />} />
+    <Route path="/Blog" element={<Blog />} />
+    <Route path="/PrivacyPolicy" element={<PrivacyPolicy />} />
+    <Route path="/CookiePolicy" element={<CookiePolicy />} />
+    <Route path="/terms" element={<Terms />} />
+    <Route path="/faq" element={<Faq />} />
+    <Route path="/wishlist" element={<Wishlist />} />
+    <Route path="/localtips" element={<LocalTips />} />
 
-            {/* ✅ Scroll fix: Only wrap itinerary route */}
-            <Route
-              path="/itinerary/:place"
-              element={
-                <div style={{ minHeight: "100vh", overflowY: "auto" }}>
-                  <Itinerary />
-                </div>
-              }
-            />
+    
+    
+<Route path="/itinerary/:place" element={<ItineraryPage />} />
+
+
           </Route>
 
-          {/* 404 */}
           <Route path="*" element={<Notfound />} />
         </Routes>
       </BrowserRouter>

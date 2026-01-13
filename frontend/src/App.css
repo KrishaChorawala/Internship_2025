@@ -5,15 +5,19 @@
   padding: 0;
   box-sizing: border-box;
 }
-.background-video {
+.background-image {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100vw;
   height: 100vh;
-  object-fit: cover;
+  background-size: cover;
+  background-position: center;
   z-index: -1;
-  pointer-events: none;
+  opacity: 0.55;
 }
+
+
 body {
   font-family: 'Rubik', sans-serif;
   height: 100vh;
@@ -28,13 +32,11 @@ body {
   min-height: 100vh;
 }
 
-/* Apne overlay content ko readable banane ke liye thoda background ya shadow use karein, jaise: */
 .hero-text, .navbar, .popular-header, .popular-list {
   position: relative;
   z-index: 2;
 }
 
-/* Agar text dikhai nahi de raha, to aap .hero-text ya .home par ek overlay bhi daal sakte hain: */
 .home::after {
   content: "";
   position: fixed;
@@ -42,14 +44,72 @@ body {
   left: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(255,255,255,0.2); /* ya rgba(0,0,0,0.3) */
+  background: rgba(255,255,255,0.2);
   z-index: 0;
   pointer-events: none;
 }
+
 .glass-form {
+  background: rgba(255, 255, 255, 0.5); 
+  padding: 30px; 
+  width: 360px; 
+  border-radius: 15px; 
+  backdrop-filter: blur(12px); 
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15); 
+  border: 1px solid rgba(255, 255, 255, 0.4); 
+  transition: 0.3s ease;
+}
+
+.glass-form h2 {
+  color: #1a3b4a; 
+  text-align: center;
+  margin-bottom: 20px; 
+}
+
+.glass-form input, select {
+  width: 100%;
+  padding: 12px; 
+  margin-bottom: 8px; 
+  border-radius: 50px; 
+  border: 1px solid #b8d9e5; 
+  background-color: rgba(255, 255, 255, 0.7); 
+  font-size: 14px; 
+  color: #2a3e4c;
+  outline: none;
+  transition: border 0.3s;
+}
+
+.glass-form input::placeholder {
+  color: #6a8c98;
+}
+
+.glass-form input:focus {
+  border-color: #48b8a2; 
+}
+
+.glass-form button {
+  width: 100%;
+  padding: 12px; 
+  border: none;
+  border-radius: 50px; 
+  background: linear-gradient(to right, #5ac7bf, #2ea193); 
+  color: white;
+  font-weight: 600;
+  font-size: 14px; 
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.glass-form button:hover {
+  background: linear-gradient(to right, #4db8b2, #279182);
+}
+
+
+.glass-form-r {
   background: rgba(255, 255, 255, 0.4);
-  padding: 40px;
-  width: 380px;
+  padding: 15px;
+  width: 400px;
   border-radius: 20px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -58,13 +118,13 @@ body {
   transition: 0.3s ease;
 }
 
-.glass-form h2 {
+.glass-form-r h2 {
   color: #2b4d5f;
   text-align: center;
   margin-bottom: 25px;
 }
 
-.glass-form input,select {
+.glass-form-r input, select {
   width: 100%;
   padding: 14px;
   margin-bottom: 10px;
@@ -77,15 +137,15 @@ body {
   transition: border 0.3s;
 }
 
-.glass-form input::placeholder {
+.glass-form-r input::placeholder {
   color: #7a9ca8;
 }
 
-.glass-form input:focus {
+.glass-form-r input:focus {
   border-color: #50c4ae;
 }
 
-.glass-form button {
+.glass-form-r button {
   width: 100%;
   padding: 14px;
   border: none;
@@ -98,6 +158,6 @@ body {
   transition: 0.3s ease;
 }
 
-.glass-form button:hover {
+.glass-form-r button:hover {
   background: linear-gradient(to right, #57c7c1, #2ea193);
 }

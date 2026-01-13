@@ -1,4 +1,3 @@
-/* Container */
 .feedback-form-container {
   max-width: 500px;
   margin: 80px auto;
@@ -12,7 +11,6 @@
   z-index: 2;
 }
 
-/* Heading */
 .feedback-heading {
   text-align: center;
   margin-bottom: 1.5rem;
@@ -20,7 +18,6 @@
   color: #ffffff;
 }
 
-/* Inputs, Select, Textarea */
 .feedback-form input,
 .feedback-form select,
 .feedback-form textarea {
@@ -36,7 +33,6 @@
   transition: background-color 0.3s ease, border 0.3s ease;
 }
 
-/* Fix white autofill in Chrome */
 .feedback-form input:-webkit-autofill,
 .feedback-form textarea:-webkit-autofill,
 .feedback-form select:-webkit-autofill {
@@ -45,7 +41,6 @@
   transition: background-color 9999s ease-in-out 0s;
 }
 
-/* Focus effect */
 .feedback-form input:focus,
 .feedback-form textarea:focus,
 .feedback-form select:focus {
@@ -53,13 +48,11 @@
   border: 1px solid #00aaff;
 }
 
-/* Placeholder */
 .feedback-form input::placeholder,
 .feedback-form textarea::placeholder {
   color: #ccc;
 }
 
-/* Select arrow styling */
 .feedback-form select {
   appearance: none;
   background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='white' class='bi bi-caret-down-fill' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658c-.566-.69-.106-1.658.753-1.658h9.592c.86 0 1.32.968.753 1.658L8.753 11.14a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
@@ -69,13 +62,11 @@
   color: white;
 }
 
-/* Select options */
 .feedback-form option {
   background-color: #222;
   color: white;
 }
 
-/* Submit Button */
 .feedback-form button {
   width: 100%;
   padding: 0.75rem;
@@ -93,7 +84,6 @@
   background-color: #0077cc;
 }
 
-/* Responsive */
 @media (max-width: 600px) {
   .feedback-form-container {
     padding: 1rem;

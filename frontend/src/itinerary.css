@@ -1,108 +1,127 @@
-/* Reset and base layout */
 html, body {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Segoe UI", sans-serif;
+  font-family: 'Segoe UI', sans-serif;
   scroll-behavior: smooth;
-
+  background: #0f172a; 
+  color: #f8fafc;
   overflow-x: hidden;
-}/* Background video setup */
+  font-size: 1.2rem;
+}
+
 .background-video {
   position: fixed;
   top: 0;
   left: 0;
-  min-width: 100vw;
-  min-height: 100vh;
+  width: 100vw;
+  height: 100vh;
   object-fit: cover;
   z-index: -1;
+  opacity: 0.35;
 }
 
-/* Main itinerary container */
 .itinerary-container {
-  position: relative;
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 100px 20px 60px;
-  font-family: "Calisto Mt";
-  color: #222;
-}
-
-/* Title at the top */
-.itinerary-day-title {
-  font-size: 2.4rem;
-  text-align: center;
-  margin-bottom: 40px;
-  color: #dddde5;
-  font-weight: bold;
- font-family: "Calisto Mt";}
-
-/* List of all day cards */
-.itinerary-day-list {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  align-items: center; /* Center all cards */
-  max-width: 700px;
-}
-
-/* Each card styling */
-.itinerary-card {
   width: 100%;
-  max-width: 1000px; /* ✅ Force same width */
-  background: rgba(255, 255, 255, 0.95);
-  border-radius: 16px;
-  padding: 20px 24px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
-  box-sizing: border-box;
-  transition: transform 0.3s ease;
+  max-width: 5000px;
+  margin: 0 auto;
+  padding: 4rem 3.2vw; 
+  position: relative;
 }
 
-.itinerary-card:hover {
-  transform: scale(1.01);
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  font-size: 2rem;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.85);
+  color: #0c62ad;
+  padding: 8px 16px;
+  border-radius: 12px;
+  z-index: 10;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* Time (Day 1, Day 2...) */
-.itinerary-time {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 10px;
-  color: #444;
+.back-button:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
 }
 
-/* Row with icon and content */
-.itinerary-main-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 15px;
+.itinerary-day-title {
+  font-size: 3rem;
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #fffbeb;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
 }
 
-/* Icon on the left */
-.itinerary-icon {
-  font-size: 24px;
-  color: #1e90ff;
-  margin-top: 4px;
+.itinerary-day-section {
+  width: calc(100vw - 80px);     
+  margin: 2.5rem auto;
+  padding: 3rem 5rem;
+  border-radius: 36px;
+  background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
 }
 
-/* Title of that day's activity */
+.itinerary-day-section:hover {
+  transform: translateY(-4px) scale(1.01);
+}
+
 .itinerary-title {
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #002d5f;
-  margin-bottom: 4px;
+  font-size: 2rem; 
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #fffbeb;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
 }
 
-/* Description text */
 .itinerary-desc {
-  font-size: 1rem;
-  color: #333;
-  margin-bottom: 10px;
+  font-size: 1.1rem; 
+  margin-bottom: 0.6rem;
+  line-height: 1.5;
 }
 
-/* Extra info: Activity, Hotel, Transport, Weather */
 .itinerary-extra {
-  font-size: 0.95rem;
-  margin-bottom: 4px;
-  color: #131111;
-  word-wrap: break-word;
+  font-size: 0.95rem; 
+  margin-bottom: 0.3rem;
+  line-height: 1.4;
+}
+
+.itinerary-extra strong {
+  color: #ffd700;
+}
+
+@media (max-width: 1024px) {
+  .itinerary-day-section {
+    width: 95%;
+    padding: 1.2rem 1.8rem;
+  }
+  .itinerary-title {
+    font-size: 1.8rem;
+  }
+  .itinerary-desc {
+    font-size: 1rem;
+  }
+  .itinerary-extra {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .itinerary-day-section {
+    width: 98%;
+    padding: 1rem 1.5rem;
+  }
+  .itinerary-title {
+    font-size: 1.6rem;
+  }
+  .itinerary-desc {
+    font-size: 0.95rem;
+  }
+  .itinerary-extra {
+    font-size: 0.85rem;
+  }
 }

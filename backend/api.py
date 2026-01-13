@@ -7,7 +7,7 @@ from sqlalchemy import Column, Integer, String, Text, or_
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
-# -------------------- DATABASE MODELS --------------------
+
 
 class User(Base):
     __tablename__ = "users"
@@ -29,7 +29,15 @@ class Feedback(Base):
     rating = Column(Integer, nullable=False)
     message = Column(Text, nullable=False)
 
-# -------------------- PYDANTIC SCHEMAS --------------------
+class Contact(Base):
+    __tablename__ = "contacts"
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, nullable=False)
+    email = Column(String, nullable=False)
+    subject = Column(String, nullable=False)
+    message = Column(Text, nullable=False)
+
+
 
 class UserCreate(BaseModel):
     name: str = Field(..., min_length=1)
@@ -65,7 +73,12 @@ class FeedbackCreate(BaseModel):
     rating: int
     message: str
 
-# -------------------- DB SESSION DEPENDENCY --------------------
+class ContactCreate(BaseModel):
+    name: str
+    email: EmailStr
+    subject: str
+    message: str
+
 
 def get_db():
     db = SessionLocal()
@@ -74,7 +87,7 @@ def get_db():
     finally:
         db.close()
 
-# -------------------- API ROUTER --------------------
+
 
 router = APIRouter()
 
@@ -125,7 +138,13 @@ def submit_feedback(feedback: FeedbackCreate, db: Session = Depends(get_db)):
     db.refresh(new_feedback)
     return {"message": "Feedback submitted successfully!"}
 
+@router.post("/contact", status_code=201)
+def submit_contact(contact: ContactCreate, db: Session = Depends(get_db)):
+    new_contact = Contact(**contact.dict())
+    db.add(new_contact)
+    db.commit()
+    db.refresh(new_contact)
+    return {"message": "Contact message received!"}
 
-# -------------------- CREATE TABLES --------------------
 
 Base.metadata.create_all(bind=engine)

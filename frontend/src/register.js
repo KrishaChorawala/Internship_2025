@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate , Link} from 'react-router-dom';
 import'./App.css';
 function Register() {
   const [formData, setFormData] = useState({
@@ -62,9 +62,9 @@ function Register() {
   };
 
   return (
-    <div className="glass-form">
+    <div className="glass-form-r">
       <form onSubmit={handleSubmit}>
-        <h2>Registration Form</h2>
+        <h2>Sign Up</h2>
 
         <input
           type="text"
@@ -111,14 +111,10 @@ function Register() {
           required
         /><br />
 
-        <input
-          type="date"
-          name="dob"
-          placeholder="Date of Birth"
-          value={formData.dob}
+      <input type="date" name="dob" placeholder="Date of Birth" value={formData.dob}
           onChange={handleChange}
-          required
-        /><br />
+          required />
+<br />
 
         <select
           name="gender"
@@ -157,29 +153,36 @@ function Register() {
         </select>
         <br />
 
-<p>
+<p className="login-footer-text" style={{ color: '#555', fontSize: '0.8rem' }}>
   By signing up, you agree to our{' '}
-  <a
-    href={`${process.env.PUBLIC_URL}/terms.html`}
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    Terms and Conditions
-  </a>.
+  <Link to="/terms" style={{ color: '#068280', fontWeight: '600', textDecoration: 'underline' }}>
+    Terms & Conditions
+  </Link>
 </p>
 
-<br></br>
-        <button type="submit">Register</button>
-<br></br>
-         <p className="login-footer-text">
-          Already have an account?{' '}
-          <span
-            style={{ color: "black", cursor: "pointer" }}
-            onClick={() => navigate("/login")}
-          >
-            Login instead
-          </span>
-        </p>
+<br />
+
+<button type="submit" className="submit-btn">Submit</button>   {/* ← THIS IS STILL HERE */}
+
+<br /><br />
+
+<p className="login-footer-text" style={{ color: '#666', fontSize: '1rem' }}>
+  Already have an account?{' '}
+  <span
+    style={{
+      color: '#068280',
+      fontWeight: '500',
+      cursor: 'pointer',
+      textDecoration: 'underline',
+      transition: 'color 0.2s ease'
+    }}
+    onMouseEnter={(e) => e.currentTarget.style.color = '#04a89a'}
+    onMouseLeave={(e) => e.currentTarget.style.color = '#068280'}
+    onClick={() => navigate("/login")}
+  >
+    Login
+  </span>
+</p>
       </form>
     </div>
   );

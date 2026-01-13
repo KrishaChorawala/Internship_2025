@@ -1,4 +1,4 @@
-import Sidebar1 from './Sidebar1'; // Sidebar component
+import Sidebar1 from './Sidebar1'; 
 import { Outlet } from 'react-router-dom';
 
 function DashboardLayout() {

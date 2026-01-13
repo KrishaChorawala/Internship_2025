@@ -1,0 +1,119 @@
+.itinerary-main { 
+  font-family: Arial; 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 20px; 
+}
+.back-btn { 
+  padding: 12px 24px; 
+  background: #333; 
+  color: white; 
+  border: none; 
+  border-radius: 30px; 
+  cursor: pointer; 
+  font-size: 1rem; 
+  margin-bottom: 30px; 
+}
+.hero-banner { 
+  position: relative; 
+  border-radius: 20px; 
+  overflow: hidden; 
+  margin: 30px 0; 
+}
+.hero-banner img { 
+  width: 100%; 
+  height: 400px; 
+  object-fit: cover; 
+}
+.hero-banner h1 { 
+  position: absolute; 
+  bottom: 40px; 
+  left: 40px; 
+  color: rgb(227, 230, 243); 
+  font-size: 4rem; 
+  text-shadow: 0 4px 20px rgba(0,0,0,0.8); 
+}
+.content { 
+  padding: 20px; 
+  text-align: center; 
+}
+.overview {
+  font-size: 1.5rem;
+  line-height: 1.9;
+  color: #02111f;
+  margin: 60px 0;
+  padding: 20px 0;
+  text-align: left;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  max-width: 900px;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.itinerary-main .content p.overview {
+  font-size: 1.5rem;
+  line-height: 1.9;
+  color: #02111f;
+  margin: 60px 0;
+  font-weight: 600;
+}
+.itinerary-section { 
+  margin: 60px 0; 
+}
+.itinerary-section h2 { 
+  font-size: 2.8rem; 
+  color: #1e3c72; 
+  margin: 40px 0 20px; 
+}
+.places-grid { 
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+@media (max-width: 992px) {
+  .places-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .places-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.place-card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 20px 20px 0 0;
+}
+
+.place-card {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  transition: 0.3s;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.place-card h3 {
+  flex-grow: 1;
+  padding: 20px;
+  font-size: 1.5rem;
+  margin: 0;
+  background: #f8f9fa;
+  text-align: left;
+}
+
+.place-card .rating { 
+  padding: 0 20px 20px; 
+  color: #f39c12;           
+  font-weight: bold; 
+  text-align: left; 
+  display: flex; 
+  align-items: center; 
+}

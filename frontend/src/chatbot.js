@@ -86,7 +86,7 @@ function Chatbot() {
       {showChat && (
         <div className="chat-container">
           <div className="chat-header">
-            <h3>Tripsero Assistant</h3>
+            <h3>Aria</h3>
             <button onClick={toggleChat}>×</button>
           </div>
 

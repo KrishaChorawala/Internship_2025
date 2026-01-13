@@ -7,7 +7,7 @@ from sqlalchemy.orm import relationship
 
 router = APIRouter()
 
-# -------------------- DB MODELS --------------------
+
 
 class Flight(Base):
     __tablename__ = "flights"
@@ -21,15 +21,22 @@ class Booking(Base):
     __tablename__ = "bookings"
     id = Column(Integer, primary_key=True, index=True)
     flight_id = Column(Integer, ForeignKey("flights.id"))
-    flight_name = Column(String)  # ✅ ADDED
+    flight_name = Column(String)
+
     name = Column(String)
     email = Column(String)
 
+    adults = Column(Integer, default=1)
+    children = Column(Integer, default=0)
+    infants = Column(Integer, default=0)
+    travel_class = Column(String, default="Economy")
+
     flight = relationship("Flight")
+
 
 Base.metadata.create_all(bind=engine)
 
-# -------------------- SCHEMAS --------------------
+
 
 class BookingRequest(BaseModel):
     flight_id: int
@@ -37,6 +44,12 @@ class BookingRequest(BaseModel):
     to_place: str
     name: str
     email: EmailStr
+
+    adults: int
+    children: int
+    infants: int
+    travel_class: str
+
 
 class FlightResponse(BaseModel):
     id: int
@@ -48,7 +61,7 @@ class FlightResponse(BaseModel):
     class Config:
         orm_mode = True
 
-# -------------------- DB DEPENDENCY --------------------
+
 
 def get_db():
     db = SessionLocal()
@@ -57,7 +70,7 @@ def get_db():
     finally:
         db.close()
 
-# -------------------- ROUTES --------------------
+
 
 @router.get("/flights", response_model=list[FlightResponse])
 def get_flights(from_place: str = "", to_place: str = "", db: Session = Depends(get_db)):
@@ -69,6 +82,7 @@ def get_flights(from_place: str = "", to_place: str = "", db: Session = Depends(
     return query.all()
 
 @router.post("/book")
+@router.post("/book")
 def book_flight(data: BookingRequest, db: Session = Depends(get_db)):
     flight = db.query(Flight).filter(Flight.id == data.flight_id).first()
     if not flight:
@@ -76,10 +90,17 @@ def book_flight(data: BookingRequest, db: Session = Depends(get_db)):
 
     booking = Booking(
         flight_id=data.flight_id,
-        flight_name=flight.name,  # ✅ Save flight name
+        flight_name=flight.name,
         name=data.name,
-        email=data.email
+        email=data.email,
+
+        adults=data.adults,
+        children=data.children,
+        infants=data.infants,
+        travel_class=data.travel_class,
     )
+
     db.add(booking)
     db.commit()
     return {"message": f"Booking successful for {flight.name}"}
+
